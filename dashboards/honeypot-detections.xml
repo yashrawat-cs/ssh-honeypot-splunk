@@ -1,0 +1,22 @@
+<form version="1.1" theme="dark">
+  <label>Honeypot Detections</label>
+  <description>Five detections mapped to MITRE ATT&amp;CK</description>
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="t"><label>Time range</label><default><earliest>0</earliest><latest></latest></default></input>
+  </fieldset>
+  <row>
+    <panel><table><title>1. Brute force: 5+ failed logins from one IP in 10 min (T1110)</title><search><query>index=honeypot eventid=cowrie.login.failed | bin _time span=10m | stats count as Failed dc(password) as Passwords dc(username) as Usernames by _time src_ip | where Failed&gt;=5 | sort -Failed | rename src_ip as IP</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="count">5</option></table></panel>
+  </row>
+  <row>
+    <panel><table><title>2. Successful login after 2+ failures (T1110, T1078)</title><search><query>index=honeypot eventid=cowrie.login* | sort 0 _time | streamstats current=f count(eval(eventid="cowrie.login.failed")) as PriorFails by src_ip | where eventid="cowrie.login.success" AND PriorFails&gt;=2 | stats earliest(_time) as FirstBreakIn first(PriorFails) as FailsBefore first(username) as Username first(password) as Password by src_ip | convert ctime(FirstBreakIn) | sort -FailsBefore | rename src_ip as IP</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="count">5</option></table></panel>
+  </row>
+  <row>
+    <panel><table><title>3. System discovery after login (T1082)</title><search><query>index=honeypot eventid=cowrie.command.input | regex input="(?i)\b(uname|lscpu|nproc|hostnamectl)\b|/proc/(cpuinfo|meminfo|version)" | eval Example=substr(input,1,120) | stats count as Commands dc(session) as Sessions first(Example) as Example by src_ip | sort -Commands | rename src_ip as IP</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="count">5</option></table></panel>
+  </row>
+  <row>
+    <panel><table><title>4. Script made executable through the shell (T1059.004)</title><search><query>index=honeypot eventid=cowrie.command.input | regex input="(?i)chmod\s+(\+x|[0-7]{3,4})" | eval Example=substr(input,1,120) | stats count as Commands dc(session) as Sessions first(Example) as Example by src_ip | sort -Commands | rename src_ip as IP</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="count">5</option></table></panel>
+  </row>
+  <row>
+    <panel><table><title>5. File transfer or download attempt, known test script filtered out (T1105)</title><search><query>index=honeypot (eventid=cowrie.command.input OR eventid=cowrie.session.file_download OR eventid=cowrie.session.file_upload) NOT shasum="af77b643964afd794460d28ab8a11b0ec8790cd5463abfde126613a4f3bccd32" | where eventid!="cowrie.command.input" OR match(input,"(?i)\b(wget|curl|tftp|ftpget|scp|sftp)\b") | eval Detail=substr(coalesce(input,url,filename,outfile,shasum),1,120) | stats count as Events values(eventid) as Types first(Detail) as Example by src_ip | sort -Events | rename src_ip as IP</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="count">5</option></table></panel>
+  </row>
+</form>

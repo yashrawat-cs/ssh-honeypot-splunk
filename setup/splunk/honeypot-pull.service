@@ -1,0 +1,7 @@
+[Unit]
+Description=Pull Cowrie logs from the honeypot
+
+[Service]
+Type=oneshot
+User=splunk
+ExecStart=/usr/bin/rsync -rt -e "ssh -p 22222 -i /etc/honeypot-pull/key -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/etc/honeypot-pull/known_hosts" --include=cowrie.json* --exclude=* logpull@HONEYPOT_IP:/ /opt/honeypot-logs/

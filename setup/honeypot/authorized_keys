@@ -1,0 +1,1 @@
+command="/usr/bin/rrsync -ro /home/cowrie/my-honeypot/var/log/cowrie",restrict SPLUNK_PUBLIC_KEY

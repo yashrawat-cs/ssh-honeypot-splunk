@@ -1,0 +1,16 @@
+[Unit]
+Description=Cowrie honeypot
+After=network.target
+
+[Service]
+Type=forking
+User=cowrie
+WorkingDirectory=/home/cowrie/my-honeypot
+Environment=PATH=/home/cowrie/my-honeypot/cowrie-env/bin:/usr/bin:/bin
+ExecStart=/home/cowrie/my-honeypot/cowrie-env/bin/cowrie start
+ExecStop=/home/cowrie/my-honeypot/cowrie-env/bin/cowrie stop
+PIDFile=/home/cowrie/my-honeypot/var/run/cowrie.pid
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

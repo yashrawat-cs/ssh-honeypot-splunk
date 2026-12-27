@@ -1,0 +1,27 @@
+<form version="1.1" theme="dark">
+  <label>SSH Honeypot Attack Dashboard</label>
+  <description>Live attacks against a Cowrie SSH honeypot on Azure</description>
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="t"><label>Time range</label><default><earliest>0</earliest><latest></latest></default></input>
+  </fieldset>
+  <row>
+    <panel><single><title>Login attempts</title><search><query>index=honeypot eventid=cowrie.login* | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></single></panel>
+    <panel><single><title>Unique attacker IPs</title><search><query>index=honeypot src_ip=* | stats dc(src_ip)</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></single></panel>
+    <panel><single><title>Commands typed</title><search><query>index=honeypot eventid=cowrie.command.input | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></single></panel>
+    <panel><single><title>Countries</title><search><query>index=honeypot eventid=cowrie.session.connect | stats count by src_ip | iplocation src_ip | search Country=* | stats dc(Country)</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></single></panel>
+  </row>
+  <row>
+    <panel><chart><title>Login attempts per hour</title><search><query>index=honeypot eventid=cowrie.login* | eval result=if(eventid="cowrie.login.success","Success","Failed") | timechart span=1h count by result</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option><option name="charting.fieldColors">{"Failed":0x5A7FA6,"Success":0xD9534F}</option><option name="charting.axisTitleX.visibility">collapsed</option></chart></panel>
+  </row>
+  <row>
+    <panel><map><title>Where attacks come from</title><search><query>index=honeypot eventid=cowrie.session.connect | iplocation src_ip | geostats latfield=lat longfield=lon count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></map></panel>
+    <panel><table><title>Top 10 attacker IPs</title><search><query>index=honeypot eventid=cowrie.login* | stats count as Attempts by src_ip | sort 10 -Attempts | iplocation src_ip | rename src_ip as "IP" | table IP Country Attempts</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></table></panel>
+  </row>
+  <row>
+    <panel><chart><title>Top 10 usernames tried</title><search><query>index=honeypot eventid=cowrie.login* | stats count as Attempts by username | sort 10 -Attempts</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="charting.chart">bar</option><option name="charting.legend.placement">none</option></chart></panel>
+    <panel><chart><title>Top 10 passwords tried</title><search><query>index=honeypot eventid=cowrie.login* | stats count as Attempts by password | sort 10 -Attempts</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search><option name="charting.chart">bar</option><option name="charting.legend.placement">none</option></chart></panel>
+  </row>
+  <row>
+    <panel><table><title>Top 15 commands after login</title><search><query>index=honeypot eventid=cowrie.command.input input=* | eval Command=substr(input,1,150) | stats count as Times dc(src_ip) as IPs by Command | sort 15 -Times</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search></table></panel>
+  </row>
+</form>
