@@ -4,6 +4,8 @@ I put a fake Linux server on the internet, let attackers break into it, and used
 
 ![Dashboard](screenshots/dashboard.png)
 
+*My Splunk dashboard after the first 50 hours. Newer numbers are below.*
+
 <!-- live start -->
 ## Live numbers
 
