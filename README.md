@@ -4,6 +4,23 @@ I put a fake Linux server on the internet, let attackers break into it, and used
 
 ![Dashboard](screenshots/dashboard.png)
 
+<!-- live start -->
+## Live numbers
+
+The honeypot is still running. This part updates itself once a day.
+
+| | Dec 26 | Since Dec 23 |
+|---|---|---|
+| Login attempts | 1,045 | 7,071 |
+| Attacker IPs | 91 | 327 |
+| Commands typed | 1,402 | 15,408 |
+
+![Login attempts per day](live-stats.svg)
+
+Most tried passwords so far are `123456`, `123`, `1234`, `12345678`, `password`.
+
+<!-- live end -->
+
 ## What I found
 
 These numbers cover the first 50 hours, from Dec 23 to Dec 25, 2026 (UTC).
