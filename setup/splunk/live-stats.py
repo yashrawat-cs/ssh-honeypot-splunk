@@ -58,7 +58,7 @@ y = days[-1]
 section = f"""{START}
 ## Live numbers
 
-The honeypot is still running. This part updates itself once a day.
+The honeypot is still running. This part updates itself once a day, and the [live page](https://yashrawat-cs.github.io/ssh-honeypot-splunk/) updates every 15 minutes.
 
 | | {nice(y)} | Since {nice(days[0])} |
 |---|---|---|

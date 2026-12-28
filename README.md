@@ -9,13 +9,13 @@ I put a fake Linux server on the internet, let attackers break into it, and used
 <!-- live start -->
 ## Live numbers
 
-The honeypot is still running. This part updates itself once a day.
+The honeypot is still running. This part updates itself once a day, and the [live page](https://yashrawat-cs.github.io/ssh-honeypot-splunk/) updates every 15 minutes.
 
-| | Dec 26 | Since Dec 23 |
+| | Dec 27 | Since Dec 23 |
 |---|---|---|
-| Login attempts | 1,045 | 7,071 |
-| Attacker IPs | 91 | 327 |
-| Commands typed | 1,402 | 15,408 |
+| Login attempts | 2,309 | 9,380 |
+| Attacker IPs | 97 | 402 |
+| Commands typed | 1,096 | 16,504 |
 
 ![Login attempts per day](live-stats.svg)
 
