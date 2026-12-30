@@ -11,11 +11,11 @@ I put a fake Linux server on the internet, let attackers break into it, and used
 
 The honeypot is still running. This part updates itself once a day, and the [live page](https://yashrawat-cs.github.io/ssh-honeypot-splunk/) updates every 15 minutes.
 
-| | Dec 28 | Since Dec 23 |
+| | Dec 29 | Since Dec 23 |
 |---|---|---|
-| Login attempts | 2,659 | 12,039 |
-| Attacker IPs | 93 | 473 |
-| Commands typed | 397 | 16,901 |
+| Login attempts | 3,442 | 15,481 |
+| Attacker IPs | 115 | 564 |
+| Commands typed | 2,439 | 19,340 |
 
 ![Login attempts per day](live-stats.svg)
 
